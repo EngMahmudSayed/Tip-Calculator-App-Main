@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Space Mono", monospace;
+  background: hsl(185, 41%, 84%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.container {
+  padding: 20px;
+  border-radius: 25px;
+  background-color: #fff;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+@media (max-width: 576px) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+.container section {
+  flex: 1;
+  min-width: 250px;
+}
+.container .input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.container .input-section .head,
+.container .input-section .tip,
+.container .input-section .people {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.container .input-section .head label,
+.container .input-section .tip label,
+.container .input-section .people label {
+  font-weight: 700;
+  color: hsl(186, 14%, 43%);
+}
+.container .input-section input::placeholder {
+  color: hsl(186, 14%, 43%);
+  opacity: 1;
+}
+
+.container .input-section .head input,
+.container .input-section .tip input,
+.container .input-section .people input {
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  color: hsl(183, 100%, 15%);
+  background-color: hsl(189, 41%, 97%);
+  outline: none;
+  border: none;
+  text-align: right;
+  font-weight: 700;
+}
+
+.container .input-section .head,
+.container .input-section .people {
+  position: relative;
+}
+.container .input-section .head div,
+.container .input-section .people div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.container .input-section .head div .error,
+.container .input-section .people div .error {
+  color: rgb(235, 76, 32);
+  font-size: 12px;
+  display: none;
+}
+.container .input-section .head svg,
+.container .input-section .people svg {
+  position: absolute;
+  left: 10px;
+  top: calc(50% + 12px);
+  transform: translateY(-50%);
+}
+.container .input-section .tip .tip-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  position: relative;
+}
+.container .input-section .tip .tip-options .error {
+  position: absolute;
+  width: 120px;
+  height: 50px;
+  border-radius: 10px;
+  padding: 5px;
+  top: -8px;
+  left: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgb(235, 76, 32);
+  background-color: hsl(184, 14%, 56%);
+  display: none;
+}
+.container .input-section .tip .tip-options .error::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -17px;
+  border: 10px solid;
+  border-color: hsl(184, 14%, 56%) transparent transparent transparent;
+}
+@media (max-width: 576px) {
+  .container .input-section .tip .tip-options {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+.container .input-section .tip .tip-options * {
+  width: 100%;
+}
+.container .input-section .tip .tip-options button {
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  color: #fff;
+  background-color: hsl(183, 100%, 15%);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.container .input-section .tip .tip-options button:hover,
+.container .input-section .tip .tip-options button.selected {
+  background-color: hsl(183, 100%, 25%);
+}
+.container .input-section .tip .tip-options input {
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  color: hsl(183, 100%, 15%);
+  background-color: hsl(189, 41%, 97%);
+  border: none;
+  text-align: right;
+}
+.container .input-section input:focus,
+.container .input-section .tip .tip-options input:focus {
+  border: 2px solid hsl(172, 67%, 45%);
+}
+.container .result-section {
+  background-color: hsl(183, 100%, 15%);
+  color: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+.container .result-section .result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.container .result-section .result span {
+  font-size: 12px;
+  color: hsl(186, 14%, 43%);
+  display: block;
+}
+
+.container .result-section .result .result__value {
+  font-size: 32px;
+  font-weight: 700;
+  color: hsl(172, 67%, 45%);
+}
+.container .result-section button {
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
+  color: hsl(183, 100%, 15%);
+  background-color: hsl(172, 67%, 45%);
+  border: none;
+  cursor: pointer;
+  margin-top: auto;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: 0.7s;
+}
+.container .result-section button:hover {
+  background-color: hsl(189, 47%, 97%);
+}
